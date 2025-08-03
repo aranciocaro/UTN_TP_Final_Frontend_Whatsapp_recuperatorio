@@ -1,0 +1,59 @@
+.sidebar {
+    background-color: #202c33;
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    gap: 20px;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+    .profile-picture {
+        width: 40px;
+        height: 40px;
+        background-color: #2a3942;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .sidebar-actions button {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 18px;
+        margin: 8px 0;
+        cursor: pointer;
+    }
+
+    .icon-button {
+        background: none;
+        border: none;
+        padding: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .icon-button svg {
+        width: 20px;
+        height: 20px;
+        fill: white;
+    }
+
+    .settings-button {
+        margin-top: auto;
+        background: none;
+        border: none;
+        padding: 8px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }

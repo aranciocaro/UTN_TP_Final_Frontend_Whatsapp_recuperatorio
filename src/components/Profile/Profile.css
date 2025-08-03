@@ -1,0 +1,21 @@
+.profile-container {
+    color: white;
+    padding: 30px;
+    flex: 1;
+    background-color: #111b21;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.back-button {
+    text-decoration: none;
+    color: #00a884;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.profile-details p {
+    margin: 10px 0;
+    font-size: 16px;
+}
