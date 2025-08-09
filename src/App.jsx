@@ -2,50 +2,51 @@ import React, { useState } from 'react';
 import Sidebar from './components/Sidebar/Sidebar';
 import ContactList from './components/ContactList/ContactList';
 import ChatWindow from './components/ChatWindow/ChatWindow';
+import Profile from './components/Profile/Profile';
 import './App.css';
 import contactsData from './Data/contacts';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Profile from './components/Profile/Profile';
-
-
+import { Routes, Route } from 'react-router-dom';
 
 function App() {
+    const [contacts, setContacts] = useState(contactsData);
 
+    const handleSendMessage = (contactId, text) => {
+        const updatedContacts = contacts.map((contact) => {
+            if (contact.id === parseInt(contactId)) {
+                return {
+                    ...contact,
+                    messages: [...contact.messages, { text, from: 'me' }]
+                };
+            }
+            return contact;
+        });
+        setContacts(updatedContacts);
+    };
 
+    return (
+        <div className="app-container">
+            <Sidebar />
+            <ContactList contacts={contacts} />
 
-const [contacts, setContacts] = useState(contactsData);
+            <div className="main-view">
+                <Routes>
+                    <Route
+                        path="/"
+                        element={<ChatWindow contacts={contacts} onSendMessage={handleSendMessage} />}
+                    />
+                    <Route
+                        path="/chat/:id"
+                        element={<ChatWindow contacts={contacts} onSendMessage={handleSendMessage} />}
+                    />
+                    <Route
+                        path="/profile/:id"
+                        element={<Profile contacts={contacts} />}
+                    />
 
-
-const [selectedChat, setSelectedChat] = useState(contactsData[0]);
-
-const handleSelectChat = (contact) => {
-  setSelectedChat(contact);
-};
-
-const handleSendMessage = (text) => {
-  const updatedContacts = contacts.map((contact) => {
-    if (contact.id === selectedChat.id) {
-      return {
-        ...contact,
-        messages: [...contact.messages, { text, from: 'me' }]
-      };
-    }
-    return contact;
-  });
-
-  setContacts(updatedContacts);
-
-  const updatedChat = updatedContacts.find(c => c.id === selectedChat.id);
-  setSelectedChat(updatedChat);
-};
-
-return (
-  <div className="app-container">
-    <Sidebar />
-    <ContactList contacts={contacts} onSelectChat={handleSelectChat} />
-    <ChatWindow contact={selectedChat} onSendMessage={handleSendMessage} />
-  </div>
-);
+                </Routes>
+            </div>
+        </div>
+    );
 }
 
 export default App;

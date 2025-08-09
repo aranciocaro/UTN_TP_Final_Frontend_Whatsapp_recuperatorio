@@ -1,43 +1,64 @@
 import React, { useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import './ChatWindow.css';
-import { Link } from 'react-router-dom';
 
-<Link to="/Profile?id=1">Ver perfil</Link>
-
-
-function ChatWindow({ contact, onSendMessage }) {
-    const [newMessage, setNewMessage] = useState('');
-
-
-    if (!contact) {
-        return <div className="chat-window">Seleccioná un contacto</div>;
-    }
+function ChatWindow({ contacts, onSendMessage }) {
+    const { id } = useParams();
+    const contact = contacts.find(c => c.id === parseInt(id));
+    const [message, setMessage] = useState('');
 
     const handleSend = () => {
-        if (!newMessage.trim()) return;
-        onSendMessage(newMessage.trim());
-        setNewMessage('');
+        if (message.trim() === '') return;
+        onSendMessage(id, message);
+        setMessage('');
     };
+    if (!contact) {
+        return (
+            <div className="chat-empty">
+                <div className="chat-empty-content">
+                    <img src="/downloadwhatsapp.png" alt="WhatsApp" className="empty-logo" />
+                    <h2>Descarga Whatsapp para Windows</h2>
+                    <p>Descarga la aplicación para Windows y haz llamadas, comparte pantalla y disfruta de una experiencia mas rápida</p>
+                    <a
+                        href="https://www.whatsapp.com/download"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="download-button"
+                    >
+                        Descargar
+                    </a>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="chat-window">
-            <div className="chat-header">{contact.name}</div>
+            <div className="chat-header">
+                <img src={contact.avatar} alt={contact.name} className="avatar" />
+                <span className="chat-name">{contact.name}</span>
+                <Link to={`/profile/${contact.id}`} className="profile-link">
+                    Ver perfil
+                </Link>
+            </div>
+
             <div className="chat-messages">
-                {(contact.messages || []).map((message, index) => (
+                {(contact.messages || []).map((msg, index) => (
                     <div
                         key={index}
-                        className={`chat-message ${message.from === 'me' ? 'from-me' : 'from-them'}`}
+                        className={`message ${msg.from === 'me' ? 'sent' : 'received'}`}
                     >
-                        {message.text}
+                        {msg.text}
                     </div>
                 ))}
             </div>
+
             <div className="chat-input">
                 <input
                     type="text"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     placeholder="Escribe un mensaje"
-                    value={newMessage}
-                    onChange={(e) => setNewMessage(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                 />
                 <button onClick={handleSend}>Enviar</button>
@@ -45,6 +66,5 @@ function ChatWindow({ contact, onSendMessage }) {
         </div>
     );
 }
-
 
 export default ChatWindow;

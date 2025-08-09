@@ -1,16 +1,23 @@
 import React from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
+import './Profile.css';
 
-function ProfilePage() {
-    const [searchParams] = useSearchParams();
-    const userName = searchParams.get('user');
+function Profile({ contacts }) {
+    const { id } = useParams();
+    const contact = contacts.find(c => c.id === parseInt(id));
+
+    if (!contact) {
+        return <div className="profile-container">Contacto no encontrado</div>;
+    }
 
     return (
-        <div style={{ padding: '20px' }}>
-            <h2>Perfil de {userName}</h2>
-            <p>Acá podrías ver más info del contacto seleccionado.</p>
+        <div className="profile-container">
+            <Link to={`/chat/${contact.id}`} className="back-link">← Volver al chat</Link>
+            <img src={contact.avatar} alt={contact.name} className="profile-avatar" />
+            <h2>{contact.name}</h2>
+            <p>Último mensaje: {contact.messages[contact.messages.length - 1]?.text}</p>
         </div>
     );
 }
 
-export default ProfilePage;
+export default Profile;

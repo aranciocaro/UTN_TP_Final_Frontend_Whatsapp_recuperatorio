@@ -1,21 +1,30 @@
 .profile-container {
-    color: white;
-    padding: 30px;
-    flex: 1;
-    background-color: #111b21;
-    height: 100vh;
-    box-sizing: border-box;
+    padding: 20px;
+    background-color: var(--color-fondo-chat);
+    color: var(--color-texto);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.back-button {
-    text-decoration: none;
-    color: #00a884;
+.profile-container img {
+    width: 80px;       
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.profile-name {
+    text-align: center;
+    font-size: 18px;
     font-weight: bold;
-    display: inline-block;
-    margin-bottom: 20px;
 }
 
-.profile-details p {
-    margin: 10px 0;
-    font-size: 16px;
+.profile-info {
+    margin-top: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #aebac1;
 }

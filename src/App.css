@@ -1,3 +1,12 @@
+:root {
+  --color-fondo-app: #111b21;
+  --color-panel-lateral: #202c33;
+  --color-fondo-chat: #0b141a;
+  --color-burbuja-enviada: #005c4b;
+  --color-burbuja-recibida: #202c33;
+  --color-texto: #e9edef;
+}
+
 *{
   margin: 0;
   padding: 0;
@@ -5,16 +14,37 @@
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-:root{
-  --color-primario-170:#e9edef;
-
-}
 .app-container {
   display: flex;
   height: 100vh;
   width: 100vw;
-  background-color: var(--color-primario-170);
+  background-color: var(--color-fondo-app);
   overflow: hidden;
 }
 
+.main-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
 
+
+@media (max-width: 767px) {
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 60px; 
+    }
+
+    .contact-list {
+        display: none !important;
+        width: 0 !important;
+        flex: none !important;
+    }
+
+    .chat-window {
+        flex: 1 1 auto;
+        width: 100% !important;
+    }
+}
